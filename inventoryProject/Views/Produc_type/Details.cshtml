@@ -1,0 +1,18 @@
+﻿@model inventoryProject.Models.produc_type
+
+@{
+    ViewBag.Title = "Product Type Details";
+}
+
+<h2 class="mb-4 fw-semibold">Product Type Details</h2>
+
+<div class="card shadow p-4" style="border-radius:12px; max-width:600px;">
+    <dl class="row mb-0">
+        <dt class="col-sm-4 fw-bold">Product Type</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.product_type_name)</dd>
+    </dl>
+
+    <div class="mt-4">
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>

@@ -1,0 +1,32 @@
+﻿@model inventoryProject.Models.supplier
+
+@{
+    ViewBag.Title = "Delete Supplier";
+}
+
+<h2 class="mb-4 fw-semibold text-center">Delete Supplier</h2>
+
+<div class="card shadow p-4" style="border-radius:12px; max-width:600px; margin:auto;">
+    <h4 class="fw-bold">Supplier Details</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-4 fw-semibold">Supplier Name</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.supplier_name)</dd>
+
+        <dt class="col-sm-4 fw-semibold">Mobile Number</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.mobile)</dd>
+
+        <dt class="col-sm-4 fw-semibold">Address</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.address)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="mt-4 text-center">
+            <input type="submit" value="Delete Supplier" class="btn btn-danger px-4 me-2" />
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary px-4" })
+        </div>
+    }
+</div>

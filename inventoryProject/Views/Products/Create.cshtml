@@ -1,0 +1,69 @@
+﻿@model inventoryProject.Models.product
+
+@{
+    ViewBag.Title = "Create Product";
+}
+
+<h2 class="text-center mb-4 fw-semibold">Create New Product</h2>
+
+<div class="card shadow p-4" style="border-radius:12px; max-width:700px; margin:auto;">
+    @using (Html.BeginForm("Create", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+        <!-- Product Name -->
+        <div class="mb-3 row">
+            <label for="product_name" class="col-sm-3 col-form-label fw-bold">Product Name</label>
+            <div class="col-sm-9">
+                @Html.EditorFor(model => model.product_name, new { htmlAttributes = new { @class = "form-control", id = "product_name" } })
+                @Html.ValidationMessageFor(model => model.product_name, "", new { @class = "text-danger small" })
+            </div>
+        </div>
+
+        <!-- Product Type -->
+        <div class="mb-3 row">
+            <label for="product_type_id" class="col-sm-3 col-form-label fw-bold">Product Type</label>
+            <div class="col-sm-9">
+                @Html.DropDownList("product_type_id", null, "Select Product Type", new { @class = "form-select", id = "product_type_id" })
+                @Html.ValidationMessageFor(model => model.product_type_id, "", new { @class = "text-danger small" })
+            </div>
+        </div>
+
+        <!-- Buying Price -->
+        <div class="mb-3 row">
+            <label for="buying_price" class="col-sm-3 col-form-label fw-bold">Buying Price</label>
+            <div class="col-sm-9">
+                @Html.EditorFor(model => model.buying_price, new { htmlAttributes = new { @class = "form-control", id = "buying_price" } })
+                @Html.ValidationMessageFor(model => model.buying_price, "", new { @class = "text-danger small" })
+            </div>
+        </div>
+
+        <!-- Selling Price -->
+        <div class="mb-3 row">
+            <label for="selling_price" class="col-sm-3 col-form-label fw-bold">Selling Price</label>
+            <div class="col-sm-9">
+                @Html.EditorFor(model => model.selling_price, new { htmlAttributes = new { @class = "form-control", id = "selling_price" } })
+                @Html.ValidationMessageFor(model => model.selling_price, "", new { @class = "text-danger small" })
+            </div>
+        </div>
+
+        <!-- Upload Photo -->
+        <div class="mb-3 row">
+            <label for="photoFile" class="col-sm-3 col-form-label fw-bold">Upload Photo</label>
+            <div class="col-sm-9">
+                <input type="file" name="photoFile" id="photoFile" class="form-control" accept="image/*" />
+            </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary px-5 me-2">Create</button>
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary px-4" })
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

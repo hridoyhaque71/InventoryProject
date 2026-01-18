@@ -1,0 +1,33 @@
+﻿@model IEnumerable<inventoryProject.Models.produc_type>
+@{
+    ViewBag.Title = "Product Types";
+}
+<h2 class="mb-4 fw-semibold text-center">Products Type</h2>
+<div class="mb-3 text-start">
+    @Html.ActionLink("Create New Product Type", "Create", null, new { @class = "btn btn-primary" })
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th class="text-start ps-4">Product Type</th> <!-- Left aligned header -->
+                <th class="text-center" style="width: 220px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="ps-4">@item.product_type_name</td> <!-- Left aligned + padding -->
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-1">
+                            @Html.ActionLink("Edit", "Edit", new { id = item.product_type_id }, new { @class = "btn btn-sm btn-warning" })
+                            @Html.ActionLink("Details", "Details", new { id = item.product_type_id }, new { @class = "btn btn-sm btn-info" })
+                            @Html.ActionLink("Delete", "Delete", new { id = item.product_type_id }, new { @class = "btn btn-sm btn-danger" })
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

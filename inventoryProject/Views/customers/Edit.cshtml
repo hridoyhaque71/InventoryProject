@@ -1,0 +1,59 @@
+﻿@model inventoryProject.Models.customer
+
+@{
+    ViewBag.Title = "Edit Customer";
+}
+
+<!-- Title centered -->
+<h2 class="text-center mb-4 fw-semibold">Edit Customer Info.</h2>
+
+<div class="card shadow p-4" style="border-radius:12px; max-width:650px; margin:auto;">
+    @using (Html.BeginForm("Edit", "Customers", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.customer_id)
+
+        <!-- Customer Name -->
+        <div class="row mb-3 align-items-center">
+            <div class="col-4 text-end fw-bold">
+                @Html.LabelFor(model => model.customer_name)
+            </div>
+            <div class="col-8">
+                @Html.TextBoxFor(model => model.customer_name, new { @class = "form-control", placeholder = "Enter Customer Name" })
+                @Html.ValidationMessageFor(model => model.customer_name, "", new { @class = "text-danger small" })
+            </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="row mb-3 align-items-center">
+            <div class="col-4 text-end fw-bold">
+                @Html.LabelFor(model => model.mobile)
+            </div>
+            <div class="col-8">
+                @Html.TextBoxFor(model => model.mobile, new { @class = "form-control", placeholder = "Enter Mobile Number" })
+                @Html.ValidationMessageFor(model => model.mobile, "", new { @class = "text-danger small" })
+            </div>
+        </div>
+
+        <!-- Address -->
+        <div class="row mb-3 align-items-center">
+            <div class="col-4 text-end fw-bold">
+                @Html.LabelFor(model => model.address)
+            </div>
+            <div class="col-8">
+                @Html.TextBoxFor(model => model.address, new { @class = "form-control", placeholder = "Enter Address" })
+                @Html.ValidationMessageFor(model => model.address, "", new { @class = "text-danger small" })
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary px-4 me-2">Update</button>
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary px-4" })
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

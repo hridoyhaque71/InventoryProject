@@ -1,0 +1,169 @@
+﻿@model inventoryProject.Models.Sale
+@{
+    ViewBag.Title = "Create Sale";
+}
+
+<h2 class="text-center mb-4 fw-semibold">Create Sale</h2>
+
+<div class="container">
+    <div class="card border-0 shadow-sm" style="border-radius:12px;">
+        <div class="card-body p-4">
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+
+                        <!-- Product Dropdown -->
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Product <span class="text-danger">*</span></label>
+                            @Html.DropDownList("product_id", ViewBag.product_id as SelectList, "— Select Product —",
+                                new { @class = "form-select", @required = "required", onchange = "loadStock(this.value)" })
+                        </div>
+
+                        <!-- Available Stock -->
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Available Stock</label>
+                            <input type="text" id="availableStock" class="form-control bg-light" readonly value="0" />
+                        </div>
+
+                        <!-- Unit Price -->
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Unit Price (৳)</label>
+                            <input type="text" id="unitPrice" class="form-control bg-light" readonly value="0.00" />
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Quantity <span class="text-danger">*</span></label>
+                            <input type="number" name="quantity" id="quantity" class="form-control" min="0.01" step="any" required oninput="calc()" />
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Customer</label>
+                            @Html.DropDownList("customer_id", ViewBag.customer_id as SelectList, "— Select Customer —", new { @class = "form-select" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Store</label>
+                            @Html.DropDownList("store_id", ViewBag.store_id as SelectList, "— Select Store —", new { @class = "form-select" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Sale Date</label>
+                            <input type="date" name="sale_date" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <label class="form-label fw-medium">VAT (%)</label>
+                                <input type="number" name="vat" id="vat" class="form-control" value="0" step="any" oninput="calc()" />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-medium">Discount (%)</label>
+                                <input type="number" name="discount" id="discount" class="form-control" value="0" step="any" oninput="calc()" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="row text-center fs-4 fw-bold text-success mb-4">
+                    <div class="col">Total: ৳ <span id="totalAmount">0.00</span></div>
+                    <div class="col">Net Total: ৳ <span id="netAmount">0.00</span></div>
+                </div>
+
+                @Html.HiddenFor(m => m.rate, new { id = "rate" })
+                @Html.HiddenFor(m => m.total_price, new { id = "total_price" })
+                @Html.HiddenFor(m => m.net_total_price, new { id = "net_total_price" })
+
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Note (Optional)</label>
+                    @Html.TextAreaFor(m => m.coomments, new { @class = "form-control", rows = 3 })
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success btn-lg px-5" onclick="return validateSale()">
+                        Create Sale
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-outline-danger ms-3 px-4">Cancel</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function loadStock(id) {
+            console.log("Loading stock for product ID:", id);
+
+            if (!id) {
+                document.getElementById('availableStock').value = '0';
+                document.getElementById('unitPrice').value = '0.00';
+                document.getElementById('rate').value = '0';
+                calc();
+                return;
+            }
+
+            fetch('/Products/GetStockByProductId/' + id)
+                .then(r => {
+                    console.log("Response status:", r.status);
+                    return r.json();
+                })
+                .then(d => {
+                    console.log("Received data:", d);
+                    document.getElementById('availableStock').value = d.qty;
+                    document.getElementById('unitPrice').value = Number(d.salePrice).toFixed(2);
+                    document.getElementById('rate').value = d.salePrice;
+                    calc();
+                })
+                .catch(err => {
+                    console.error("Error:", err);
+                    alert("Stock load failed! Check console for details.");
+                });
+        }
+
+        function calc() {
+            let price = parseFloat(document.getElementById('unitPrice').value) || 0;
+            let qty = parseFloat(document.getElementById('quantity').value) || 0;
+            let vat = parseFloat(document.getElementById('vat').value) || 0;
+            let disc = parseFloat(document.getElementById('discount').value) || 0;
+
+            let total = price * qty;
+            let net = total + (total * vat / 100) - (total * disc / 100);
+
+            document.getElementById('totalAmount').textContent = total.toFixed(2);
+            document.getElementById('netAmount').textContent = net.toFixed(2);
+            document.getElementById('total_price').value = total.toFixed(2);
+            document.getElementById('net_total_price').value = net.toFixed(2);
+            document.getElementById('rate').value = price;
+        }
+
+        function validateSale() {
+            let stock = parseFloat(document.getElementById('availableStock').value) || 0;
+            let qty = parseFloat(document.getElementById('quantity').value) || 0;
+            let productId = document.querySelector('select[name="product_id"]').value;
+
+            if (!productId) {
+                alert("Please select a product");
+                return false;
+            }
+            if (qty <= 0) {
+                alert("Quantity must be greater than 0");
+                return false;
+            }
+            if (qty > stock) {
+                alert(`Only ${stock} units available!`);
+                return false;
+            }
+            return true;
+        }
+    </script>
+}

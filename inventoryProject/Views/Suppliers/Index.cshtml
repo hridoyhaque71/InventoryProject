@@ -1,0 +1,45 @@
+﻿@model IEnumerable<inventoryProject.Models.supplier>
+@{
+    ViewBag.Title = "Suppliers";
+}
+
+<h2 class="mb-4 fw-semibold text-center">Suppliers List</h2>
+
+<div class="mb-3 text-start">
+    @Html.ActionLink("Create New Supplier", "Create", null, new { @class = "btn btn-primary" })
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Supplier Name</th>
+                <th>Mobile</th>
+                <th>Address</th>
+                <th style="width: 240px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="ps-4">@Html.DisplayFor(modelItem => item.supplier_name)</td>
+                    <td class="ps-4">@Html.DisplayFor(modelItem => item.mobile)</td>
+                    <td class="ps-4">@Html.DisplayFor(modelItem => item.address)</td>
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-2">
+                            @Html.ActionLink("Edit", "Edit", new { id = item.supplier_id },
+                                new { @class = "btn btn-sm btn-warning" })
+
+                            @Html.ActionLink("Details", "Details", new { id = item.supplier_id },
+                                new { @class = "btn btn-sm btn-info" })
+
+                            @Html.ActionLink("Delete", "Delete", new { id = item.supplier_id },
+                                new { @class = "btn btn-sm btn-danger" })
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

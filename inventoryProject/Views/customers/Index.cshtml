@@ -1,0 +1,53 @@
+﻿@model IEnumerable<inventoryProject.Models.customer>
+@{
+    ViewBag.Title = "Customers";
+}
+
+<h2 class="text-center mb-4 fw-semibold">Customers List</h2>
+
+<!-- Add New Customer বাটন বাম দিকে -->
+<div class="mb-3 text-start">
+    @Html.ActionLink("Add New Customer", "Create", null, new { @class = "btn btn-primary" })
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover align-middle">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Customer Name</th>
+                <th>Mobile</th>
+                <th>Address</th>
+                <th style="width: 220px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="ps-4">@Html.DisplayFor(modelItem => item.customer_name)</td>
+                    <td class="ps-4">@Html.DisplayFor(modelItem => item.mobile)</td>
+                    <td class="ps-4">@Html.DisplayFor(modelItem => item.address)</td>
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-1">
+                            @Html.ActionLink("Edit", "Edit", new { id = item.customer_id },
+                                new { @class = "btn btn-sm btn-warning" })
+
+                            @Html.ActionLink("Details", "Details", new { id = item.customer_id },
+                                new { @class = "btn btn-sm btn-info" })
+
+                            @Html.ActionLink("Delete", "Delete", new { id = item.customer_id },
+                                new { @class = "btn btn-sm btn-danger" })
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+        <h4 class="text-muted">No customers found.</h4>
+    </div>
+}

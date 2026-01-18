@@ -1,0 +1,72 @@
+﻿@model inventoryProject.Models.product
+
+@{
+    ViewBag.Title = "Edit Product";
+}
+
+<h2 class="mb-4 fw-semibold text-center">Edit Product Details</h2>
+
+<div class="card shadow p-4" style="border-radius:12px; max-width:650px; margin:auto;">
+    @using (Html.BeginForm("Edit", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+        @Html.HiddenFor(model => model.product_id)
+
+        <!-- Product Name -->
+        <div class="mb-3">
+            @Html.LabelFor(model => model.product_name, htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.product_name, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Product Name" } })
+            @Html.ValidationMessageFor(model => model.product_name, "", new { @class = "text-danger small" })
+        </div>
+
+        <!-- Product Type -->
+        <div class="mb-3">
+            @Html.LabelFor(model => model.product_type_id, "Product Type", htmlAttributes: new { @class = "fw-bold" })
+            @Html.DropDownList("product_type_id", null, "Select Product Type", new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.product_type_id, "", new { @class = "text-danger small" })
+        </div>
+
+        <!-- Buying Price -->
+        <div class="mb-3">
+            @Html.LabelFor(model => model.buying_price, htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.buying_price, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Buying Price" } })
+            @Html.ValidationMessageFor(model => model.buying_price, "", new { @class = "text-danger small" })
+        </div>
+
+        <!-- Selling Price -->
+        <div class="mb-3">
+            @Html.LabelFor(model => model.selling_price, htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.selling_price, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Selling Price" } })
+            @Html.ValidationMessageFor(model => model.selling_price, "", new { @class = "text-danger small" })
+        </div>
+
+        <!-- Existing Photo Preview -->
+        if (!string.IsNullOrEmpty(Model.photo))
+        {
+            <div class="mb-3">
+                <label class="fw-bold">Current Photo</label>
+                <div>
+                    <img src="@Url.Content("~/Uploads/" + Model.photo)" alt="Current Photo" style="width:120px; height:auto; border-radius:6px;" />
+                </div>
+            </div>
+        }
+
+        <!-- Upload New Photo -->
+        <div class="mb-3">
+            <label class="fw-bold">Upload New Photo</label>
+            <input type="file" name="photoFile" class="form-control" accept="image/*" />
+        </div>
+
+        <!-- Submit Button -->
+        <div class="text-start mt-4">
+            <button type="submit" class="btn btn-primary px-4 me-2">Update</button>
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary px-4" })
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

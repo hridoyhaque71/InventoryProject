@@ -1,0 +1,76 @@
+﻿@model IEnumerable<inventoryProject.Models.purchase>
+@{
+    ViewBag.Title = "Purchase List";
+}
+
+<h2 class="text-center mb-4 fw-semibold">Purchase List</h2>
+
+<div class="mb-3 text-start">
+    @Html.ActionLink("Create New Purchase", "Create", null, new { @class = "btn btn-primary" })
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover align-middle">
+        <thead class="table-dark text-center">
+            <tr>
+                <th style="width: 50px;">Sl</th>
+                <th>Purchase Date</th>
+                <th>Product</th>
+                <th>Supplier</th>
+                <th>Store</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+                <th>VAT (%)</th>
+                <th>Grand Total</th>
+                <th>Stock Status</th>
+                <th>Memo No</th>
+                <th>Notes</th>
+                <th style="width: 200px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int serial = 1;
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center">@serial</td>
+                    <td class="ps-3">@(item.purchase_date.HasValue ? item.purchase_date.Value.ToString("dd-MM-yyyy") : "-")</td>
+                    <td class="ps-3">@(item.product?.product_name ?? "-")</td>
+                    <td class="ps-3">@(item.supplier?.supplier_name ?? "-")</td>
+                    <td class="ps-3">@(item.store?.store_name ?? "-")</td>
+                    <td class="text-end pe-3">@(item.unit_price.HasValue ? item.unit_price.Value.ToString("0.00") : "0.00")</td>
+                    <td class="text-end pe-3">@(item.quantity.HasValue ? item.quantity.Value.ToString("0.00") : "0.00")</td>
+                    <td class="text-end pe-3">@(item.total_price.HasValue ? item.total_price.Value.ToString("0.00") : "0.00")</td>
+                    <td class="text-center">@(item.vat.HasValue ? item.vat.Value.ToString("0.00") : "0.00")</td>
+                    <td class="text-end pe-3">@(item.grand_total_price.HasValue ? item.grand_total_price.Value.ToString("0.00") : "0.00")</td>
+                    <td class="text-center">@item.stock_status</td>
+                    <td class="text-center">@item.memo_no</td>
+                    <td class="ps-3">@(string.IsNullOrEmpty(item.coomments) ? "-" : item.coomments)</td>
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-1">
+                            @Html.ActionLink("Details", "Details", new { id = item.purchase_id },
+                                new { @class = "btn btn-sm btn-info" })
+
+                            @Html.ActionLink("Edit", "Edit", new { id = item.purchase_id },
+                                new { @class = "btn btn-sm btn-warning" })
+
+                            @Html.ActionLink("Delete", "Delete", new { id = item.purchase_id },
+                                new { @class = "btn btn-sm btn-danger" })
+                        </div>
+                    </td>
+                </tr>
+                serial++;
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+        <h4 class="text-muted">No purchase records found.</h4>
+    </div>
+}

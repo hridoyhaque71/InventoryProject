@@ -1,0 +1,56 @@
+﻿@model IEnumerable<inventoryProject.ViewModels.VmProduct>
+
+@{
+    ViewBag.Title = "Products";
+}
+
+<h2 class="mb-4 fw-semibold text-center">Products List</h2>
+
+<div class="mb-3 text-start">
+    @Html.ActionLink("Create New Products", "Create", null, new { @class = "btn btn-primary" })
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Product Name</th>
+                <th>Buying Price</th>
+                <th>Selling Price</th>
+                <th>Photo</th>
+                <th>Product Type</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody class="text-center">
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.product_name)</td>
+                    <td>@Html.DisplayFor(modelItem => item.buying_price)</td>
+                    <td>@Html.DisplayFor(modelItem => item.selling_price)</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.photo))
+                        {
+                            <img src="@Url.Content("~/Uploads/" + item.photo)" alt="Photo" class="img-thumbnail" style="width:60px; height:auto;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">No Image</span>
+                        }
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.produc_type.product_type_name)</td>
+                    <td>@Html.DisplayFor(modelItem => item.quantity)</td>
+                    <td>
+                        <div class="d-flex justify-content-center gap-1">
+                            @Html.ActionLink("Edit", "Edit", new { id = item.product_id }, new { @class = "btn btn-sm btn-warning" })
+                            @Html.ActionLink("Details", "Details", new { id = item.product_id }, new { @class = "btn btn-sm btn-info" })
+                            @Html.ActionLink("Delete", "Delete", new { id = item.product_id }, new { @class = "btn btn-sm btn-danger" })
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

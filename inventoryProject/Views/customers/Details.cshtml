@@ -1,0 +1,27 @@
+﻿@model inventoryProject.Models.customer
+
+@{
+    ViewBag.Title = "Customer Details";
+}
+
+<h2 class="mb-4 fw-semibold">Customer Details</h2>
+
+<div class="card shadow p-4" style="border-radius:12px; max-width:650px;">
+    <h5 class="fw-bold mb-3">Customer Information</h5>
+    <hr />
+
+    <dl class="row mb-0">
+        <dt class="col-sm-3 fw-semibold">Customer Name</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.customer_name)</dd>
+
+        <dt class="col-sm-3 fw-semibold">Mobile</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.mobile)</dd>
+
+        <dt class="col-sm-3 fw-semibold">Address</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.address)</dd>
+    </dl>
+
+    <div class="mt-4">
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>

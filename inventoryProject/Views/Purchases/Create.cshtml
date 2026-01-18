@@ -1,0 +1,111 @@
+﻿@model inventoryProject.Models.purchase
+
+@{
+    ViewBag.Title = "Create Purchase";
+}
+
+<h2 class="text-center mb-4 fw-semibold">Create New Purchase</h2>
+
+<div class="card shadow p-4" style="border-radius:12px;">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <!-- 1. Product -->
+        <div class="mb-3">
+            @Html.Label("Product", htmlAttributes: new { @class = "fw-bold" })
+            @Html.DropDownList("product_id", null, "Select Product", new { @class = "form-select", @onchange = "calculateTotal();" })
+            @Html.ValidationMessageFor(model => model.product_id, "", new { @class = "text-danger small" })
+        </div>
+
+        <!-- 2. Supplier -->
+        <div class="mb-3">
+            @Html.Label("Supplier", htmlAttributes: new { @class = "fw-bold" })
+            @Html.DropDownList("supplier_id", null, "Select Supplier", new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.supplier_id, "", new { @class = "text-danger small" })
+        </div>
+
+        <!-- 3. Store -->
+        <div class="mb-3">
+            @Html.Label("Store", htmlAttributes: new { @class = "fw-bold" })
+            @Html.DropDownList("store_id", null, "Select Store", new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.store_id, "", new { @class = "text-danger small" })
+        </div>
+
+        <!-- 4. Purchase Date -->
+        <div class="mb-3">
+            @Html.Label("Purchase Date", htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.purchase_date, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+        </div>
+
+        <!-- 5. Unit Price -->
+        <div class="mb-3">
+            @Html.Label("Unit Price", htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.unit_price, new { htmlAttributes = new { @class = "form-control", id = "unitPrice", @oninput = "calculateTotal();" } })
+        </div>
+
+        <!-- 6. Quantity -->
+        <div class="mb-3">
+            @Html.Label("Quantity", htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.quantity, new { htmlAttributes = new { @class = "form-control", id = "quantity", @oninput = "calculateTotal();" } })
+        </div>
+
+        <!-- 7. Total Price -->
+        <div class="mb-3">
+            @Html.Label("Total Price", htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.total_price, new { htmlAttributes = new { @class = "form-control", id = "totalPrice", @readonly = "readonly" } })
+        </div>
+
+        <!-- 8. VAT (%) -->
+        <div class="mb-3">
+            @Html.Label("VAT (%)", htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.vat, new { htmlAttributes = new { @class = "form-control", id = "vat", @oninput = "calculateTotal();" } })
+        </div>
+
+        <!-- 9. Grand Total -->
+        <div class="mb-3">
+            @Html.Label("Grand Total", htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.grand_total_price, new { htmlAttributes = new { @class = "form-control", id = "grandTotal", @readonly = "readonly" } })
+        </div>
+
+        <!-- 10. Stock Status -->
+        <div class="mb-3">
+            @Html.Label("Stock Status", htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.stock_status, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+
+        <!-- 11. Memo No -->
+        <div class="mb-3">
+            @Html.Label("Memo No", htmlAttributes: new { @class = "fw-bold" })
+            @Html.EditorFor(model => model.memo_no, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+
+        <!-- 12. Comments / Note -->
+        <div class="mb-3">
+            @Html.Label("Notes", htmlAttributes: new { @class = "fw-bold" })
+            @Html.TextAreaFor(model => model.coomments, new { @class = "form-control", rows = 3 })
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary px-5">Create</button>
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<script>
+    function calculateTotal() {
+        var unitPrice = parseFloat(document.getElementById("unitPrice").value) || 0;
+        var qty = parseFloat(document.getElementById("quantity").value) || 0;
+        var total = unitPrice * qty;
+        document.getElementById("totalPrice").value = total.toFixed(2);
+
+        var vat = parseFloat(document.getElementById("vat").value) || 0;
+        var grandTotal = total + (total * vat / 100);
+        document.getElementById("grandTotal").value = grandTotal.toFixed(2);
+    }
+</script>

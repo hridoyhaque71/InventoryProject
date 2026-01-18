@@ -1,0 +1,40 @@
+﻿@model inventoryProject.Models.product
+
+@{
+    ViewBag.Title = "Product Details";
+}
+
+<h2 class="mb-4 fw-semibold text-center">Product Details</h2>
+
+<div class="card shadow p-4" style="border-radius:12px; max-width:600px; margin:auto;">
+    <dl class="row">
+        <dt class="col-sm-4 fw-bold">Product Name</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.product_name)</dd>
+
+        <dt class="col-sm-4 fw-bold">Buying Price</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.buying_price)</dd>
+
+        <dt class="col-sm-4 fw-bold">Selling Price</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.selling_price)</dd>
+
+        <dt class="col-sm-4 fw-bold">Photo</dt>
+        <dd class="col-sm-8">
+            @if (!string.IsNullOrEmpty(Model.photo))
+            {
+                <img src="@Url.Content("~/Uploads/" + Model.photo)" alt="Product Photo" style="width:150px; height:auto; border-radius:6px;" />
+            }
+            else
+            {
+                <span class="text-muted">No photo available</span>
+            }
+        </dd>
+
+        <dt class="col-sm-4 fw-bold">Product Type</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.produc_type.product_type_name)</dd>
+    </dl>
+
+    <div class="text-center mt-4">
+        @Html.ActionLink("Edit", "Edit", new { id = Model.product_id }, new { @class = "btn btn-warning me-2" })
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>

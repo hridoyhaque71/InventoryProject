@@ -1,0 +1,27 @@
+﻿@model inventoryProject.Models.supplier
+
+@{
+    ViewBag.Title = "Supplier Details";
+}
+
+<h2 class="mb-4 fw-semibold text-center">Supplier Details</h2>
+
+<div class="card shadow p-4" style="border-radius:12px; max-width:600px; margin:auto;">
+    <h4 class="fw-bold mb-3">Supplier Information</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-4 fw-semibold">Supplier Name</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.supplier_name)</dd>
+
+        <dt class="col-sm-4 fw-semibold">Mobile Number</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.mobile)</dd>
+
+        <dt class="col-sm-4 fw-semibold">Address</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.address)</dd>
+    </dl>
+
+    <div class="mt-4 text-center">
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary px-4" })
+    </div>
+</div>

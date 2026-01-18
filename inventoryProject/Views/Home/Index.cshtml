@@ -1,0 +1,164 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    var currentHour = DateTime.Now.Hour;
+    string greeting = currentHour < 12 ? "Good Morning" : currentHour < 17 ? "Good Afternoon" : "Good Evening";
+}
+
+<!-- Greeting Section -->
+<div class="welcome-section mb-4">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h2 class="mb-1 fw-bold">@greeting, Admin! </h2>
+            <p>Welcome back to your inventory dashboard. Here's what's happening today.</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <div class="date-display">
+                <i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, MMMM dd, yyyy")
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row g-4 mb-4">
+    <!-- Total Products -->
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-primary">
+            <div class="stat-icon">
+                <i class="bi bi-box-seam-fill"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-value">@ViewBag.TotalProducts</div>
+                <div class="stat-label">Total Products</div>
+            </div>
+            <a href="@Url.Action("Index", "products")" class="stat-link">
+                View Products <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Total Sales -->
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-success">
+            <div class="stat-icon">
+                <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-value">@ViewBag.TotalSales</div>
+                <div class="stat-label">Total Sales</div>
+            </div>
+            <a href="@Url.Action("Index", "Sales")" class="stat-link">
+                View Sales <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Total Customers -->
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-warning">
+            <div class="stat-icon">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-value">@ViewBag.TotalCustomers</div>
+                <div class="stat-label">Total Customers</div>
+            </div>
+            <a href="@Url.Action("Index", "customers")" class="stat-link">
+                View Customers <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Total Purchases -->
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-card-info">
+            <div class="stat-icon">
+                <i class="bi bi-cart-plus-fill"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-value">@ViewBag.TotalPurchases</div>
+                <div class="stat-label">Total Purchases</div>
+            </div>
+            <a href="@Url.Action("Index", "purchases")" class="stat-link">
+                View Purchases <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-3 fw-semibold">
+                    <i class="bi bi-lightning-charge-fill text-warning"></i> Quick Actions
+                </h5>
+                <div class="row g-3">
+                    <div class="col-lg-3 col-md-6">
+                        <a href="@Url.Action("Create", "Sales")" class="quick-action-btn">
+                            <i class="bi bi-plus-circle"></i>
+                            <span>Create New Sale</span>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <a href="@Url.Action("Create", "products")" class="quick-action-btn">
+                            <i class="bi bi-box"></i>
+                            <span>Add Product</span>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <a href="@Url.Action("Create", "purchases")" class="quick-action-btn">
+                            <i class="bi bi-cart-plus"></i>
+                            <span>New Purchase</span>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <a href="@Url.Action("Create", "customers")" class="quick-action-btn">
+                            <i class="bi bi-person-plus"></i>
+                            <span>Add Customer</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity & Low Stock Alert -->
+<div class="row g-4">
+    <!-- Recent Sales -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-clock-history text-primary"></i> Recent Sales
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Your latest sales transactions will appear here.</p>
+                <a href="@Url.Action("Index", "Sales")" class="btn btn-sm btn-outline-primary">
+                    View All Sales <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Stock Alert -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 py-3">
+                <h5 class="mb-0 fw-semibold">
+                    <i class="bi bi-exclamation-triangle text-warning"></i> Low Stock Alert
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Products running low on stock will be shown here.</p>
+                <a href="@Url.Action("Index", "products")" class="btn btn-sm btn-outline-warning">
+                    Check Inventory <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,109 @@
+﻿@model inventoryProject.Models.purchase
+
+@{
+    ViewBag.Title = "Purchase Details";
+}
+
+<h2 class="text-center mb-4 fw-semibold">Purchase Details</h2>
+
+<div class="card shadow p-4" style="border-radius:12px; max-width:800px; margin:auto;">
+    <!-- Product -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Product:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.product?.product_name ?? "N/A"</p>
+        </div>
+    </div>
+
+    <!-- Supplier -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Supplier:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.supplier?.supplier_name ?? "N/A"</p>
+        </div>
+    </div>
+
+    <!-- Store -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Store:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.store?.store_name ?? "N/A"</p>
+        </div>
+    </div>
+
+    <!-- Purchase Date -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Purchase Date:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.purchase_date?.ToString("yyyy-MM-dd") ?? "N/A"</p>
+        </div>
+    </div>
+
+    <!-- Unit Price -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Unit Price:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.unit_price?.ToString("0.00") ?? "0.00"</p>
+        </div>
+    </div>
+
+    <!-- Quantity -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Quantity:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.quantity ?? 0</p>
+        </div>
+    </div>
+
+    <!-- Total Price -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Total Price:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.total_price?.ToString("0.00") ?? "0.00"</p>
+        </div>
+    </div>
+
+    <!-- VAT -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">VAT (%):</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.vat?.ToString("0.00") ?? "0.00"</p>
+        </div>
+    </div>
+
+    <!-- Grand Total -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Grand Total:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.grand_total_price?.ToString("0.00") ?? "0.00"</p>
+        </div>
+    </div>
+
+    <!-- Stock Status -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Stock Status:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.stock_status ?? "N/A"</p>
+        </div>
+    </div>
+
+    <!-- Memo No -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Memo No:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.memo_no ?? "N/A"</p>
+        </div>
+    </div>
+
+    <!-- Comments / Note -->
+    <div class="mb-3 row">
+        <label class="col-sm-4 col-form-label fw-bold">Comments / Note:</label>
+        <div class="col-sm-8">
+            <p class="form-control-plaintext">@Model.coomments ?? "N/A"</p>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary px-4" })
+    </div>
+</div>
